@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata 3D - Arya (Calon Notaris)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1e38 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Menu Button */
+        .menu-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #fff;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .menu-btn:hover {
+            background: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+            border-color: transparent;
+        }
+
+        /* 3D Card Container */
+        .card-container {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+        }
+
+        /* Avatar/Profile 3D Layer */
+        .profile-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #d97706, #b45309);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.4);
+            transform: translateZ(50px);
+            color: white;
+        }
+
+        /* Typography with 3D depth */
+        h1 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 10px;
+            transform: translateZ(40px);
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: #fbbf24;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            transform: translateZ(35px);
+        }
+
+        /* Details Section */
+        .info-table {
+            width: 100%;
+            margin-bottom: 25px;
+            transform: translateZ(30px);
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            padding: 8px 4px;
+            color: #cbd5e1;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .info-table td.label {
+            color: #94a3b8;
+            font-weight: 500;
+            width: 40%;
+        }
+
+        /* Description Box */
+        .description-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            transform: translateZ(25px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .description-box h3 {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .description-box p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        /* Project Game Button */
+        .project-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            transform: translateZ(45px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .project-btn:hover {
+            transform: translateZ(55px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(45deg, #059669, #10b981);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Menu -->
+    <button class="menu-btn" onclick="alert('Menu Utama')">Menu</button>
+
+    <!-- Container Utama untuk Efek 3D -->
+    <div class="card-container" id="cardContainer">
+        <div class="card">
+            <!-- Icon Profil Hukum/Notaris (Lapisan 3D Teratas) -->
+            <div class="profile-icon">⚖️</div>
+
+            <!-- Nama & Cita-cita -->
+            <h1>Arya</h1>
+            <div class="tagline">Calon Notaris</div>
+
+            <!-- Tabel Informasi Biodata -->
+            <table class="info-table">
+                <tr>
+                    <td class="label">Kelahiran</td>
+                    <td>: 01 Oktober 2000</td>
+                </tr>
+                <tr>
+                    <td class="label">Sekolah</td>
+                    <td>: SMA AL Muslim</td>
+                </tr>
+                <tr>
+                    <td class="label">Hobi</td>
+                    <td>: Main Bola</td>
+                </tr>
+            </table>
+
+            <!-- Kotak Deskripsi -->
+            <div class="description-box">
+                <h3>Deskripsi</h3>
+                <p>Halo! Saya Arya, seorang alumni SMA AL Muslim yang lahir pada bulan Oktober tahun 2000. Saya memiliki ketertarikan kuat di bidang hukum dan kenotariatan dengan cita-cita mulia menjadi seorang Notaris tepercaya. Di samping fokus akademis, saya gemar menjaga kebugaran lewat hobi bermain sepak bola.</p>
+            </div>
+
+            <!-- Tombol Project Game -->
+            <button class="project-btn" onclick="alert('Membuka Project Game...')">Project Game</button>
+        </div>
+    </div>
+
+    <!-- Script untuk Efek Pergerakan 3D Berdasarkan Mouse -->
+    <script>
+        const cardContainer = document.getElementById('cardContainer');
+        const body = document.querySelector('body');
+
+        body.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 20;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+            
+            cardContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+        });
+
+        body.addEventListener('mouseleave', () => {
+            cardContainer.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            cardContainer.style.transition = 'transform 0.5s ease';
+        });
+
+        body.addEventListener('mouseenter', () => {
+            cardContainer.style.transition = 'none';
+        });
+    </script>
+</body>
+</html>
